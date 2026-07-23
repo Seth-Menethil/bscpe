@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive numerical methods workbench for Computer Engineering students.">
+<title>NumeraLab — BSCPE Numerical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/styles/app.css">
+</head><body>
+<div class="app-shell">
+  <header><a class="brand" href="#"><span class="brand-mark">N∑</span><span>Numera<span>Lab</span></span></a><div class="header-center"><span class="pulse"></span> Computation engine online</div><div class="header-actions"><button id="historyBtn" class="ghost">History <span id="historyCount" class="count">0</span></button><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button></div></header>
+  <aside class="sidebar">
+    <div class="course"><small>BSCPE STUDY SUITE</small><strong>Numerical Methods</strong><div><span></span><span></span><span></span><span></span><span></span></div></div>
+    <label class="search"><span>⌕</span><input id="methodSearch" placeholder="Search 21 methods…"></label>
+    <nav id="methodNav"></nav>
+    <div class="tip"><span>⌁</span><div><strong>Engineering insight</strong><p id="engineeringTip">Root finding helps determine diode operating points in nonlinear circuits.</p></div></div>
+  </aside>
+  <main>
+    <section class="hero"><div><div class="eyebrow" id="moduleLabel">ROOTS OF EQUATIONS · 01</div><h1 id="methodTitle">Bisection Method</h1><p id="methodDesc">Reliably locate a root by repeatedly halving a sign-changing interval.</p><div id="badges" class="badges"></div></div><div class="formula-card"><small>CORE FORMULA</small><div id="formula"></div><p id="formulaNote"></p></div></section>
+    <section class="workspace">
+      <div class="panel inputs"><div class="panel-head"><div><small>01 / CONFIGURE</small><h2>Problem setup</h2></div><button id="sampleBtn" class="sample">↗ Load circuit sample</button></div><form id="solverForm"><div id="dynamicFields"></div><div class="field-grid compact"><label>Max iterations<input id="maxIter" type="number" value="50" min="1" max="500"></label><label>Tolerance (%)<input id="tolerance" type="number" value="0.001" min="0" step="0.0001"></label><label>Precision<select id="precision"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label></div><button class="solve" type="submit"><span>Run computation</span><span>→</span></button></form></div>
+      <div class="panel output"><div class="tabs"><button class="active" data-tab="result">Results</button><button data-tab="graph">Visualization</button><button data-tab="steps">Derivation</button><div class="tab-actions"><button id="csvBtn" title="Export CSV">⇩ CSV</button><button id="saveBtn" title="Save to history">＋ Save</button></div></div><div id="resultTab" class="tab-page active"><div id="emptyState" class="empty"><div class="orb">ƒ</div><h3>Ready to compute</h3><p>Configure the problem and run the method. Complete iterations and errors will appear here.</p></div><div id="results" hidden></div></div><div id="graphTab" class="tab-page"><canvas id="chart"></canvas></div><div id="stepsTab" class="tab-page"><div id="steps"></div></div></div>
+    </section>
+  </main>
+</div>
+<dialog id="historyDialog"><div class="dialog-head"><div><small>SAVED WORK</small><h2>Solution history</h2></div><button id="closeHistory" class="icon-btn">×</button></div><div id="historyList"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script><script type="module" src="/scripts/app.js"></script>
+</body></html>
